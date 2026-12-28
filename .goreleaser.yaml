@@ -77,8 +77,10 @@ homebrew_casks:
     description: "Keychron Launcher electron app"
     hooks:
       post:
-        install: |
-          system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/Keychron Launcher.app"]
+        install: >
+          system_command "/usr/bin/xattr",
+          args: ["-dr", "com.apple.quarantine", "#{staged_path}/Keychron Launcher.app"],
+          must_succeed: false
     uninstall:
       quit:
         - "com.electron.keychron-launcher"
